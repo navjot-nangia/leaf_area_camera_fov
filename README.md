@@ -1,6 +1,6 @@
 # Leaf Area Camera
 
-A small, mobile-first web app for estimating the area of a single leaf from a photograph.
+A small, mobile-first web app for estimating the area of leaves from photographs, collecting repeated scans in a session, and saving them on the current device.
 
 ## Open the app
 
@@ -12,11 +12,15 @@ On Android/Chrome, use **Install app** when prompted. On iPhone/iPad, open the l
 
 ## How it works
 
-1. Place one leaf on a clean, unmarked white sheet.
+1. Open **Scan a leaf** or **Continue session**. Place one leaf on a clean, unmarked white sheet.
 2. Select the sheet size (A4, US Letter, or custom dimensions).
-3. Photograph the entire sheet from above.
+3. Take a photo using the live camera or the device camera; Upload also accepts an existing image. Photograph the entire sheet from above.
 4. The app detects the sheet, corrects perspective, separates the leaf from the white background, and reports leaf area in cm².
-5. If automatic paper detection is inaccurate, tap the four paper corners manually.
+5. If automatic paper detection is inaccurate, tap the four paper corners manually. Review the green overlay and adjust the detection sensitivity before saving.
+6. Choose **Save & scan next** to keep using the same reference paper for another leaf, or **Save & finish session** to complete the batch. The Scanned items tab groups saved leaves by session.
+7. Expand any saved row to view its captured photo, overlay and physical measurements. Download individual images or export your measurement table as CSV.
+
+Photos (scaled to a maximum of 1,600 pixels for the source image, and the measurement overlay) and measurements are saved together in IndexedDB; paper settings and the active session are remembered locally. No online account or upload is used. Browser storage is device-specific, can be cleared or evicted, and is not a cloud backup.
 
 All image processing happens in the browser. Photos are not uploaded. The installed app shell also works offline.
 

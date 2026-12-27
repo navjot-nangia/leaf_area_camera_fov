@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Leaf Area Camera",
   "short_name": "Leaf Area",
-  "description": "Estimate the area of a single leaf using a photo and a known sheet of paper.",
+  "description": "Measure leaves one by one using a known paper size and save your scans on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,141 +1,151 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#FAFAFA" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Leaf Area" />
-    <meta name="description" content="Estimate the area of one leaf using a photo and a known sheet of paper." />
-    <title>Leaf Area</title>
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Leaf Area home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M26.7 4.9C15.3 4.2 7.4 8.4 6 17.2c-.5 3.2.6 5.8 2.6 7.5 3.9-6.7 8.2-10.4 13.1-12.7-4.1 3.2-7.7 7.5-10.8 13.4 2.1 1 4.7 1.1 7.3-.2 7.1-3.4 8.9-11.5 8.5-20.3Z"/></svg>
-        </span>
-        <span>Leaf Area</span>
-      </a>
-      <span class="privacy-note">On-device analysis</span>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Leaf Area" />
+  <meta name="description" content="Scan and measure leaves using photos and a known paper size. Save your scans on this device." />
+  <title>Leaf Area</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" id="home-button" aria-label="Leaf Area home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M26.7 4.9C15.3 4.2 7.4 8.4 6 17.2c-.5 3.2.6 5.8 2.6 7.5 3.9-6.7 8.2-10.4 13.1-12.7-4.1 3.2-7.7 7.5-10.8 13.4 2.1 1 4.7 1.1 7.3-.2 7.1-3.4 8.9-11.5 8.5-20.3Z"/></svg></span>
+      <span>Leaf Area</span>
+    </button>
+    <span class="privacy-note"><span class="status-dot"></span> On-device</span>
+  </header>
 
-    <main id="top">
-      <section class="intro">
-        <p class="eyebrow">Simple field measurement</p>
-        <h1>Measure leaf area</h1>
-        <p>Place a leaf on a known white sheet, take a photo from above, and get an area estimate in seconds.</p>
-      </section>
-
-      <section class="workflow" aria-label="Leaf measurement">
-        <div class="step-card">
-          <div class="step-heading">
-            <span class="step-number">1</span>
-            <div>
-              <h2>Choose your paper</h2>
-              <p>The known sheet size provides the scale.</p>
-            </div>
+  <main id="top">
+    <section class="screen home-screen" id="screen-home" aria-labelledby="home-title">
+      <div class="intro">
+        <p class="eyebrow">FIELD MEASUREMENTS</p>
+        <h1 id="home-title">Measure a leaf.</h1>
+        <p>Scan leaves one by one and keep every measurement together.</p>
+      </div>
+      <div class="home-capture-card">
+        <div class="capture-guide home-guide" aria-hidden="true">
+          <div class="paper-illustration">
+            <span class="leaf-illustration"></span><span class="corner corner-one"></span><span class="corner corner-two"></span><span class="corner corner-three"></span><span class="corner corner-four"></span>
           </div>
-          <label for="paper-size">Paper size</label>
-          <div class="select-wrap">
-            <select id="paper-size">
-              <option value="a4">A4 — 210 × 297 mm</option>
-              <option value="letter">US Letter — 216 × 279 mm</option>
-              <option value="custom">Custom size</option>
-            </select>
-          </div>
-          <div class="custom-size" id="custom-size" hidden>
-            <div><label for="paper-width">Width (mm)</label><input id="paper-width" type="number" min="50" max="1000" step="1" value="210" inputmode="decimal" /></div>
-            <div><label for="paper-height">Height (mm)</label><input id="paper-height" type="number" min="50" max="1000" step="1" value="297" inputmode="decimal" /></div>
-          </div>
+          <div class="guide-label"><span></span> Use a known paper size</div>
         </div>
-
-        <div class="step-card">
-          <div class="step-heading">
-            <span class="step-number">2</span>
-            <div>
-              <h2>Take a photo</h2>
-              <p>Keep the full sheet visible and photograph it from above.</p>
-            </div>
-          </div>
-          <div class="capture-guide" aria-label="Photo setup illustration">
-            <div class="paper-illustration">
-              <span class="leaf-illustration"></span>
-              <span class="corner corner-one"></span><span class="corner corner-two"></span>
-              <span class="corner corner-three"></span><span class="corner corner-four"></span>
-            </div>
-          </div>
-          <ul class="tips">
-            <li>Use a plain, unmarked white sheet</li>
-            <li>Lay one leaf flat without covering an edge</li>
-            <li>Avoid strong shadows and glare</li>
-          </ul>
-          <label class="primary-button capture-button" for="photo-input">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.5 6H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.5L15 4H9Zm3 13a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>
-            Take or choose photo
-          </label>
-          <input id="photo-input" class="visually-hidden" type="file" accept="image/*" capture="environment" />
-          <p class="local-copy">Your photo stays on this device.</p>
-        </div>
-
-        <div class="step-card analysis-card" id="analysis-card" hidden>
-          <div class="step-heading">
-            <span class="step-number">3</span>
-            <div><h2>Check the paper outline</h2><p id="paper-status">Finding the four corners…</p></div>
-          </div>
-          <div class="canvas-wrap"><canvas id="photo-canvas" aria-label="Photo with detected paper outline"></canvas></div>
-          <p class="corner-instruction" id="corner-instruction" hidden>Tap corners in this order: top-left, top-right, bottom-right, bottom-left.</p>
-          <div class="button-row">
-            <button class="secondary-button" id="manual-corners" type="button">Set corners manually</button>
-            <button class="primary-button" id="measure-button" type="button">Measure leaf</button>
-          </div>
-          <details class="advanced-settings">
-            <summary>Detection sensitivity</summary>
-            <div class="range-row"><span>Less</span><input id="sensitivity" type="range" min="20" max="75" value="52" /><span>More</span></div>
-            <p>Increase this if pale leaf edges are missing. Decrease it if shadows are included.</p>
-          </details>
-        </div>
-
-        <section class="result-card" id="result-card" aria-live="polite" hidden>
-          <p class="result-label">Estimated leaf area</p>
-          <div class="result-value"><span id="area-value">—</span><span>cm²</span></div>
-          <p id="coverage-value">—% of the paper area</p>
-          <div class="result-preview"><canvas id="result-canvas" aria-label="Detected leaf on perspective-corrected paper"></canvas></div>
-          <div class="result-note"><strong id="quality-title">Review the green overlay</strong><span id="quality-copy">Only the leaf should be highlighted.</span></div>
-          <div class="button-row">
-            <button class="secondary-button" id="adjust-button" type="button">Adjust detection</button>
-            <label class="primary-button" for="photo-input">Measure another leaf</label>
-          </div>
-        </section>
-      </section>
-
+        <h2>Start a scan</h2>
+        <p>One leaf. One photo from above. Area in cm².</p>
+        <button id="start-scan" class="primary-button full-width" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H6a3 3 0 0 0-3 3v3M15 3h3a3 3 0 0 1 3 3v3M21 15v3a3 3 0 0 1-3 3h-3M3 15v3a3 3 0 0 0 3 3h3"/><path d="M8 12h8M12 8v8"/></svg>
+          <span id="start-scan-label">Scan a leaf</span>
+        </button>
+        <p class="active-session-text" id="home-session" hidden></p>
+      </div>
+      <div class="home-feature">
+        <div><h2>Scanned items</h2><p id="home-history-count">View your saved scans and areas.</p></div>
+        <button id="home-history" class="icon-button" type="button" aria-label="Open scanned items"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <details class="help-panel">
+        <summary>Tips for accurate scans</summary>
+        <ul class="tips"><li>Use a plain, unmarked white sheet.</li><li>Keep the leaf flat, fully inside the sheet.</li><li>Hold the camera parallel to the paper. Avoid glare and shadows.</li></ul>
+        <p>For research use, validate measurements against your laboratory leaf-area meter.</p>
+      </details>
       <section class="install-card" id="install-panel" hidden>
-        <img src="./icons/icon-192.png" alt="" width="64" height="64" />
-        <div class="install-copy">
-          <p class="eyebrow">Install the app</p>
-          <h2>Keep Leaf Area on your home screen</h2>
-          <p id="install-help">Open your browser menu and choose “Add to Home Screen” to install it.</p>
-        </div>
-        <div class="install-actions">
-          <button class="primary-button" id="install-button" type="button" hidden>Install app</button>
-          <button class="secondary-button" id="share-button" type="button">Share app</button>
-        </div>
+        <img src="./icons/icon-192.png" alt="" width="48" height="48"/>
+        <div class="install-copy"><h2>Add to your home screen</h2><p id="install-help">Choose “Add to Home Screen” from your browser menu.</p></div>
+        <div class="install-actions"><button class="primary-button" id="install-button" type="button" hidden>Install app</button><button class="secondary-button" id="share-button" type="button">Share app</button></div>
         <p class="share-status" id="share-status" role="status"></p>
       </section>
+    </section>
 
-      <section class="science-note">
-        <h2>For reliable measurements</h2>
-        <p>This app estimates area from the known paper size. Keep the paper and leaf flat, include all four paper corners, and hold the camera as parallel to the sheet as possible.</p>
-        <p class="validation-note">For research use, validate the workflow against your laboratory leaf-area meter before collecting study data.</p>
-      </section>
-    </main>
+    <section class="screen camera-screen" id="screen-camera" aria-labelledby="camera-title" hidden>
+      <div class="screen-heading">
+        <button class="back-button icon-button" id="camera-back" aria-label="Back to home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div><p class="eyebrow" id="camera-sequence">SCAN 01</p><h1 id="camera-title">Capture leaf</h1></div>
+        <button class="text-button" id="finish-camera" type="button">Finish</button>
+      </div>
+      <p id="camera-session" class="subline" aria-live="polite"></p>
+      <div class="camera-stage">
+        <div id="camera-placeholder" class="camera-placeholder">
+          <div class="paper-illustration"><span class="leaf-illustration"></span><span class="corner corner-one"></span><span class="corner corner-two"></span><span class="corner corner-three"></span><span class="corner corner-four"></span></div>
+          <p>Fit all four paper corners in the frame.</p>
+        </div>
+        <video id="camera-preview" autoplay playsinline muted hidden aria-label="Live camera"></video>
+        <div class="viewfinder" id="viewfinder" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <span class="live-indicator" id="camera-live" hidden><span class="status-dot"></span> LIVE</span>
+      </div>
+      <div class="camera-actions">
+        <button id="pick-photo" class="camera-side icon-button" aria-label="Choose photo from library">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>Upload</span>
+        </button>
+        <button id="capture-photo" class="shutter" type="button" aria-label="Take photo"><span></span></button>
+        <button id="enable-camera" class="camera-side icon-button" aria-label="Enable live camera">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 1-2h6l1 2"/><circle cx="12" cy="13" r="3"/></svg><span>Camera</span>
+        </button>
+      </div>
+      <input id="photo-input" class="visually-hidden" type="file" accept="image/*" />
+      <input id="native-camera" class="visually-hidden" type="file" accept="image/*" capture="environment"/>
+      <p class="camera-message" id="camera-status" role="status">Place one leaf on a plain white sheet. Hold the camera directly above.</p>
+      <div id="camera-paper-slot"><div class="paper-card" id="paper-card">
+        <label for="paper-size">Reference paper</label>
+        <div class="select-wrap"><select id="paper-size"><option value="a4">A4 — 210 × 297 mm</option><option value="letter">US Letter — 216 × 279 mm</option><option value="custom">Custom size</option></select></div>
+        <div class="custom-size" id="custom-size" hidden>
+          <div><label for="paper-width">Width (mm)</label><input id="paper-width" type="number" min="50" max="1000" step="1" value="210" inputmode="decimal"/></div>
+          <div><label for="paper-height">Height (mm)</label><input id="paper-height" type="number" min="50" max="1000" step="1" value="297" inputmode="decimal"/></div>
+        </div>
+        <p class="subline">Set once for a batch of leaves on the same paper size.</p>
+      </div></div>
+    </section>
 
-    <footer><span>Leaf Area</span><span>Photos are processed locally</span></footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+    <section class="screen review-screen" id="screen-review" aria-labelledby="review-title" hidden>
+      <div class="screen-heading"><button class="back-button icon-button" id="review-back" aria-label="Back to camera"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div><p class="eyebrow">REVIEW</p><h1 id="review-title">Check the outline</h1></div></div>
+      <div class="analysis-card step-card" id="analysis-card">
+        <p class="paper-status" id="paper-status" role="status">Finding the four corners…</p>
+        <div class="canvas-wrap"><canvas id="photo-canvas" aria-label="Photo with detected paper outline"></canvas></div>
+        <p class="corner-instruction" id="corner-instruction" hidden>Tap corners in this order: top-left, top-right, bottom-right, bottom-left.</p>
+        <p class="subline" id="review-paper"></p>
+        <details class="review-settings" id="review-paper-settings"><summary>Change reference paper</summary><div id="review-paper-slot"></div></details>
+        <div class="button-row"><button class="secondary-button" id="manual-corners" type="button">Set corners manually</button><button class="primary-button" id="measure-button" type="button">Measure leaf</button></div>
+        <details class="advanced-settings"><summary>Detection sensitivity</summary><div class="range-row"><span>Less</span><input id="sensitivity" aria-label="Detection sensitivity" type="range" min="20" max="75" value="52"/><span>More</span></div><p>Increase this if pale leaf edges are missing. Decrease it if shadows are included.</p></details>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="screen-result" aria-labelledby="result-title" hidden>
+      <div class="screen-heading"><button class="back-button icon-button" id="result-back" aria-label="Back to review"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div><p class="eyebrow" id="result-sequence">MEASUREMENT</p><h1 id="result-title">Your leaf area</h1></div></div>
+      <div class="result-card" id="result-card" aria-live="polite">
+        <p class="result-label">Estimated area</p>
+        <div class="result-value"><span id="area-value">—</span><span>cm²</span></div>
+        <p id="coverage-value">—% of the paper area</p>
+        <div class="result-preview"><canvas id="result-canvas" aria-label="Detected leaf on perspective-corrected paper"></canvas></div>
+        <div class="result-note"><strong id="quality-title">Review the green overlay</strong><span id="quality-copy">Only the leaf should be highlighted.</span></div>
+        <button class="secondary-button full-width adjust-button" id="adjust-button" type="button">Adjust detection</button>
+      </div>
+      <div class="save-actions">
+        <button class="primary-button full-width" id="save-next" type="button">Save &amp; scan next <span aria-hidden="true">→</span></button>
+        <button class="secondary-button full-width" id="save-finish" type="button">Save &amp; finish session</button>
+        <p class="save-status" id="save-status" role="status">Photos and measurements stay on this device.</p>
+      </div>
+    </section>
+
+    <section class="screen history-screen" id="screen-history" aria-labelledby="history-title" hidden>
+      <div class="intro history-intro"><p class="eyebrow">YOUR COLLECTION</p><h1 id="history-title">Scanned items</h1><p>All your saved leaf photos and areas, grouped by session.</p></div>
+      <div class="history-summary" id="history-summary" hidden><div><p>Saved leaves</p><strong id="history-total">0</strong></div><div><p>Sessions</p><strong id="history-session-total">0</strong></div><button class="secondary-button" id="export-csv" type="button">Export CSV</button></div>
+      <p class="save-flash" id="save-flash" role="status" hidden><span>✓</span> <span id="save-flash-text">Measurement saved</span></p>
+      <div class="history-empty" id="history-empty" hidden><svg class="empty-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="8" width="30" height="32" rx="6"/><path d="M28 16c-10 0-14 6-12 12 5 2 11-2 12-12ZM15 32l10-12"/></svg><h2>No scans yet</h2><p>Save your first leaf to build your collection.</p><button id="empty-scan" class="primary-button" type="button">Scan a leaf</button></div>
+      <div class="history-list" id="history-list"></div>
+      <p class="history-status" id="history-status" role="status"></p>
+      <p class="local-copy">Stored on this device only. Export CSV to back up measurements. Clearing browser data removes saved scans.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <button id="nav-scan" aria-current="page" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 3H6a3 3 0 0 0-3 3v3M15 3h3a3 3 0 0 1 3 3v3M21 15v3a3 3 0 0 1-3 3h-3M3 15v3a3 3 0 0 0 3 3h3"/><path d="M8 12h8M12 8v8"/></svg> Scan</button>
+    <button id="nav-history" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg> Scanned items</button>
+  </nav>
+  <script type="module" src="./app.js"></script>
+</body>
 </html>
