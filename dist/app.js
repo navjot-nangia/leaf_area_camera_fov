@@ -1,5 +1,5 @@
 import { PAPER_SIZES, calculateLeafArea, largestComponent, orderCorners, perspectiveTransform, polygonArea, transformPoint } from "./measurement.js";
-import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js";
+import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js?v=scan-4";
 
 const $ = id => document.getElementById(id);
 const elements = {
