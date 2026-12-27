@@ -1,8 +1,10 @@
-const CACHE_NAME = "leaf-area-v1";
+const CACHE_NAME = "leaf-area-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./fonts/Inter-Regular.woff",
+  "./fonts/Inter-Bold.woff",
   "./app.js",
   "./measurement.js",
   "./manifest.webmanifest",
