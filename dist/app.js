@@ -1,5 +1,5 @@
 import { PAPER_SIZES, calculateLeafArea, largestComponent, orderCorners, perspectiveTransform, polygonArea, transformPoint } from "./measurement.js";
-import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js?v=scan-4";
+import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js?v=polish-5";
 
 const $ = id => document.getElementById(id);
 const elements = {
@@ -47,9 +47,9 @@ function updateSessionUi() {
   $("home-session").hidden=!session;
   $("home-session").textContent=session?`${activeCount} saved in your active session`:"";
   $("start-scan-label").textContent=state.image?"Continue current scan":session?"Continue session":"Scan a leaf";
-  $("camera-sequence").textContent="SCAN "+String(sequence).padStart(2,"0");
+  $("camera-sequence").textContent="Leaf "+String(sequence).padStart(2,"0");
   $("camera-session").textContent=activeCount?`${activeCount} leaf${activeCount===1?"":"s"} saved in this session`:"New session · scan leaves one by one";
-  $("home-history-count").textContent=historyError?"View your saved scans and areas.":records.length?`${records.length} saved leaf${records.length===1?"":"s"}`:"View your saved scans and areas.";
+  $("home-history-count").textContent=historyError?"Saved scans unavailable":`${records.length} leaf${records.length===1?"":"s"} saved`;
 }
 
 function saveSettings() {
@@ -89,7 +89,7 @@ function stopCamera() {
 }
 async function startCamera() {
   if (currentScreen!=="camera" || stream || loading) return;
-  if (!navigator.mediaDevices?.getUserMedia) { setCameraStatus("Use the shutter to open your device camera, or Upload an existing photo."); return; }
+  if (!navigator.mediaDevices?.getUserMedia) { setCameraStatus("Use the shutter to open your device camera, or choose an existing photo."); return; }
   const request=++cameraRequest;
   $("enable-camera").disabled=true;
   setCameraStatus("Opening camera…");
@@ -108,7 +108,7 @@ async function startCamera() {
   } catch (error) {
     if (request===cameraRequest) {
       stopCamera();
-      setCameraStatus("Live preview unavailable. Use the shutter to open your device camera, or Upload a photo.");
+      setCameraStatus("Live preview unavailable. Use the shutter to open your device camera, or choose a gallery photo.");
     }
   } finally { if (request===cameraRequest) $("enable-camera").disabled=false; }
 }
@@ -193,7 +193,7 @@ $("capture-photo").addEventListener("click",async()=>{
     canvas.width=video.videoWidth;canvas.height=video.videoHeight;
     canvas.getContext("2d").drawImage(video,0,0);
     await processPhoto(await canvasToBlob(canvas,.94));
-  } catch { setCameraStatus("Could not capture the frame. Try using Upload instead.",true); }
+  } catch { setCameraStatus("Could not capture the frame. Try choosing a gallery photo instead.",true); }
 });
 window.addEventListener("pagehide",stopCamera);
 document.addEventListener("visibilitychange",()=>{ if(document.hidden&&stream)stopCamera(); });
@@ -286,7 +286,7 @@ function drawHistory() {
       const thumb=node("img","scan-thumb");thumb.src=imageUrl(scan.photo);thumb.alt="Leaf photo";thumb.loading="lazy";
       const info=node("div","scan-info");info.append(node("strong","",`Leaf ${String(scan.sequence).padStart(2,"0")}`),node("small","",clockTime(scan.createdAt)));
       const amount=node("strong","scan-area",formatArea(scan.areaCm2)+" cm²");
-      const arrow=node("span","scan-chevron","⌄");arrow.setAttribute("aria-hidden","true");
+      const arrow=node("span","scan-chevron");arrow.setAttribute("aria-hidden","true");
       summary.append(thumb,info,amount,arrow);expand.append(summary);
       const details=node("div","scan-detail");
       const photos=node("div","scan-photos");
@@ -595,9 +595,9 @@ function renderResult(imageData, mask, area, coverage) {
     elements.qualityTitle.textContent = "Review the green overlay";
     elements.qualityCopy.textContent = "Only the leaf should be highlighted. Adjust sensitivity if needed.";
   }
-  elements.saveStatus.textContent = "Review the overlay before saving this leaf.";
+  elements.saveStatus.textContent = "Photos and measurements remain on this device.";
   elements.saveStatus.classList.remove("error");
-  elements.resultSequence.textContent = `SCAN ${String(nextSequence(records, session.id, session.lastSequence)).padStart(2,"0")}`;
+  elements.resultSequence.textContent = `Leaf ${String(nextSequence(records, session.id, session.lastSequence)).padStart(2,"0")}`;
   showScreen("result");
 }
 

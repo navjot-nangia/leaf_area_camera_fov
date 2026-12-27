@@ -54,3 +54,7 @@ This is an estimation tool. Validate it against a laboratory leaf-area meter bef
 ## Deployment
 
 GitHub Actions tests the app and deploys the contents of `dist/` to GitHub Pages after every push to `main`.
+
+## Interface design notes
+
+The interface polish applies the [Unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) methodology by Damir Sokolovsky, credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The reference-sheet illustration is an original instructional diagram; it is not a captured photo or measured sample. The app continues to use actual source photos for measurements and history.

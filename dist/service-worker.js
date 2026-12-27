@@ -1,7 +1,7 @@
-const CACHE_NAME = "leaf-area-v4-scan";
+const CACHE_NAME = "leaf-area-v5-polish";
 const APP_SHELL = [
-  "./", "./index.html", "./styles.css?v=scan-4", "./fonts/Inter-Regular.woff", "./fonts/Inter-Bold.woff",
-  "./app.js?v=scan-4", "./measurement.js", "./history.js?v=scan-4", "./manifest.webmanifest",
+  "./", "./index.html", "./styles.css?v=polish-5", "./fonts/Inter-Regular.woff", "./fonts/Inter-Bold.woff",
+  "./visuals/reference-sheet.svg", "./app.js?v=polish-5", "./measurement.js", "./history.js?v=polish-5", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];
 const ASSET_URLS = new Set(APP_SHELL.map(path=>{const url=new URL(path,self.registration.scope);url.search="";return url.href;}));

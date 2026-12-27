@@ -69,3 +69,17 @@ test("storage transaction preserves two scans, reloads through a new connection,
   await reopened.remove("a");
   assert.deepEqual((await first.list()).map(s=>s.id),["b"]);
 });
+
+test("instructional diagram and matching versioned assets are available offline",()=>{
+  const html=readFileSync(new URL("../dist/index.html",import.meta.url),"utf8");
+  const sw=readFileSync(new URL("../dist/service-worker.js",import.meta.url),"utf8");
+  const diagram=readFileSync(new URL("../dist/visuals/reference-sheet.svg",import.meta.url),"utf8");
+  assert.match(diagram,/instructional overhead diagram/);
+  assert.match(html,/visuals\/reference-sheet\.svg/);
+  assert.match(sw,/visuals\/reference-sheet\.svg/);
+  for(const file of ["styles.css","app.js"]) {
+    const version=html.match(new RegExp(file.replace(".","\\.")+"\\?v=([^\"]+)"))?.[1];
+    assert.ok(version);
+    assert.ok(sw.includes(file+"?v="+version));
+  }
+});

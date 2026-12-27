@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 0 360 280" role="img" aria-labelledby="title desc">
+  <title id="title">Leaf on a reference sheet</title>
+  <desc id="desc">An instructional overhead diagram of one flat leaf fully inside a white rectangular sheet, with the four corners marked for calibration. This is not a captured photo or measured result.</desc>
+  <rect width="480" height="280" fill="#FAFAFA"/>
+  <rect x="164" y="32" width="152" height="216" rx="1" fill="#FFFFFF" stroke="#C8D1CB" stroke-width="1"/>
+  <path d="M173 40h134v200H173z" fill="none" stroke="#E5E7EB" stroke-dasharray="2 5" opacity=".7"/>
+  <g transform="translate(0 2)">
+    <path d="M218 207c-1-5 1-11 7-17l18-18" stroke="#496851" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M293 70c-10 17-1 30-8 49-6 17-15 30-30 43-10 13-19 21-33 28-14-11-29-29-32-47-4-20 6-40 22-53 22-18 53-12 81-20Z" fill="#64816B" stroke="#496851" stroke-width="1.5"/>
+    <path d="M222 188c17-42 40-80 66-111M232 164c-9-14-18-25-33-30m39 20c13-7 25-12 38-17m-31 6c-5-16-15-25-25-29m31 16c12-6 20-8 30-9m-24-1c-3-12-8-21-15-27m21 15c7-5 13-7 21-8m-16-4c0-8-5-13-9-17" fill="none" stroke="#D7E1D9" stroke-width="1.2" stroke-linecap="round" opacity=".88"/>
+  </g>
+  <g fill="none" stroke="#496851" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M154 49V22h27M299 22h27v27M326 231v27h-27M181 258h-27v-27"/>
+  </g>
+  <g stroke="#9AA9A0" stroke-width="1.25" stroke-linecap="round" fill="none">
+    <path d="M164 14V8m152 6V8M164 11h152m-147-4-5 4 5 4m142-8 5 4-5 4"/>
+    <path d="M337 32h7m-7 216h7M341 32v216m-4-211 4-5 4 5m-8 206 4 5 4-5"/>
+  </g>
+  <g fill="#496851"><circle cx="164" cy="32" r="3.5"/><circle cx="316" cy="32" r="3.5"/><circle cx="164" cy="248" r="3.5"/><circle cx="316" cy="248" r="3.5"/></g>
+</svg>
