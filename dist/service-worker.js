@@ -1,7 +1,7 @@
-const CACHE_NAME = "leaf-area-v5-polish";
+const CACHE_NAME = "leaf-area-v6-polish";
 const APP_SHELL = [
-  "./", "./index.html", "./styles.css?v=polish-5", "./fonts/Inter-Regular.woff", "./fonts/Inter-Bold.woff",
-  "./visuals/reference-sheet.svg", "./app.js?v=polish-5", "./measurement.js", "./history.js?v=polish-5", "./manifest.webmanifest",
+  "./", "./index.html", "./styles.css?v=polish-6", "./fonts/Inter-Regular.woff", "./fonts/Inter-Bold.woff",
+  "./visuals/reference-sheet.svg", "./app.js?v=polish-6", "./measurement.js", "./history.js?v=polish-6", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];
 const ASSET_URLS = new Set(APP_SHELL.map(path=>{const url=new URL(path,self.registration.scope);url.search="";return url.href;}));

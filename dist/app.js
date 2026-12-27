@@ -1,5 +1,5 @@
 import { PAPER_SIZES, calculateLeafArea, largestComponent, orderCorners, perspectiveTransform, polygonArea, transformPoint } from "./measurement.js";
-import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js?v=polish-5";
+import { buildRecord, createHistoryStore, exportCsv, formatArea, groupScans, nextSequence } from "./history.js?v=polish-6";
 
 const $ = id => document.getElementById(id);
 const elements = {
@@ -48,8 +48,8 @@ function updateSessionUi() {
   $("home-session").textContent=session?`${activeCount} saved in your active session`:"";
   $("start-scan-label").textContent=state.image?"Continue current scan":session?"Continue session":"Scan a leaf";
   $("camera-sequence").textContent="Leaf "+String(sequence).padStart(2,"0");
-  $("camera-session").textContent=activeCount?`${activeCount} leaf${activeCount===1?"":"s"} saved in this session`:"New session · scan leaves one by one";
-  $("home-history-count").textContent=historyError?"Saved scans unavailable":`${records.length} leaf${records.length===1?"":"s"} saved`;
+  $("camera-session").textContent=activeCount?`${activeCount} ${activeCount===1?"leaf":"leaves"} saved in this session`:"New session";
+  $("home-history-count").textContent=historyError?"Saved scans unavailable":`${records.length} ${records.length===1?"leaf":"leaves"} saved`;
 }
 
 function saveSettings() {
@@ -277,7 +277,7 @@ function drawHistory() {
     const panel=node("section","session-card");
     const heading=node("div","session-heading");
     const title=node("div");
-    title.append(node("h2","",group.id===session?.id?"Active session":dateTime(group.startedAt)),node("p","",group.id===session?.id?dateTime(group.startedAt):`${group.scans.length} saved leaf${group.scans.length===1?"":"s"}`));
+    title.append(node("h2","",group.id===session?.id?"Active session":dateTime(group.startedAt)),node("p","",group.id===session?.id?dateTime(group.startedAt):`${group.scans.length} saved ${group.scans.length===1?"leaf":"leaves"}`));
     const meta=node("div","session-total");meta.append(node("strong","",formatArea(group.totalArea)+" cm²"),node("small","","Total area"));
     heading.append(title,meta);panel.append(heading);
     for(const scan of group.scans) {
